@@ -13,7 +13,10 @@ class Interview(UUIDPrimaryKeyMixin, TimestampMixin, ActiveMixin, Base):
 
     title: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    category: Mapped[QuestionCategory] = mapped_column(Enum(QuestionCategory, name="interview_category"), index=True)
+    category: Mapped[QuestionCategory] = mapped_column(
+        Enum(QuestionCategory, name="interview_category", native_enum=False, validate_strings=True),
+        index=True,
+    )
     duration_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
     minimum_score: Mapped[int] = mapped_column(Integer, default=70, nullable=False)
     created_by: Mapped[UUID] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)

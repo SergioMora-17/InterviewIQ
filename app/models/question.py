@@ -11,8 +11,14 @@ class Question(UUIDPrimaryKeyMixin, TimestampMixin, ActiveMixin, Base):
 
     title: Mapped[str] = mapped_column(String(160), nullable=False)
     prompt: Mapped[str] = mapped_column(Text, nullable=False)
-    category: Mapped[QuestionCategory] = mapped_column(Enum(QuestionCategory, name="question_category"), index=True)
-    difficulty: Mapped[DifficultyLevel] = mapped_column(Enum(DifficultyLevel, name="difficulty_level"), index=True)
+    category: Mapped[QuestionCategory] = mapped_column(
+        Enum(QuestionCategory, name="question_category", native_enum=False, validate_strings=True),
+        index=True,
+    )
+    difficulty: Mapped[DifficultyLevel] = mapped_column(
+        Enum(DifficultyLevel, name="difficulty_level", native_enum=False, validate_strings=True),
+        index=True,
+    )
     tags: Mapped[list[str]] = mapped_column(JSON, default=list)
     expected_answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     accepted_answers: Mapped[list[str]] = mapped_column(JSON, default=list)

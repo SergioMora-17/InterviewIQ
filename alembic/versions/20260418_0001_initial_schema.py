@@ -17,21 +17,14 @@ branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 
-user_role = sa.Enum("admin", "recruiter", "candidate", name="user_role")
-question_category = sa.Enum("python", "sql", "backend", "apis", "logic", name="question_category")
-difficulty_level = sa.Enum("easy", "medium", "hard", name="difficulty_level")
-interview_category = sa.Enum("python", "sql", "backend", "apis", "logic", name="interview_category")
-attempt_status = sa.Enum("in_progress", "completed", "expired", name="attempt_status")
+user_role = sa.Enum("admin", "recruiter", "candidate", name="user_role", native_enum=False)
+question_category = sa.Enum("python", "sql", "backend", "apis", "logic", name="question_category", native_enum=False)
+difficulty_level = sa.Enum("easy", "medium", "hard", name="difficulty_level", native_enum=False)
+interview_category = sa.Enum("python", "sql", "backend", "apis", "logic", name="interview_category", native_enum=False)
+attempt_status = sa.Enum("in_progress", "completed", "expired", name="attempt_status", native_enum=False)
 
 
 def upgrade() -> None:
-    bind = op.get_bind()
-    user_role.create(bind, checkfirst=True)
-    question_category.create(bind, checkfirst=True)
-    difficulty_level.create(bind, checkfirst=True)
-    interview_category.create(bind, checkfirst=True)
-    attempt_status.create(bind, checkfirst=True)
-
     op.create_table(
         "users",
         sa.Column("full_name", sa.String(length=120), nullable=False),
@@ -166,10 +159,3 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_users_role"), table_name="users")
     op.drop_index(op.f("ix_users_email"), table_name="users")
     op.drop_table("users")
-
-    bind = op.get_bind()
-    attempt_status.drop(bind, checkfirst=True)
-    interview_category.drop(bind, checkfirst=True)
-    difficulty_level.drop(bind, checkfirst=True)
-    question_category.drop(bind, checkfirst=True)
-    user_role.drop(bind, checkfirst=True)

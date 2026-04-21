@@ -14,7 +14,10 @@ class Attempt(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     interview_id: Mapped[UUID] = mapped_column(ForeignKey("interviews.id"), nullable=False, index=True)
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
-    status: Mapped[AttemptStatus] = mapped_column(Enum(AttemptStatus, name="attempt_status"), default=AttemptStatus.in_progress)
+    status: Mapped[AttemptStatus] = mapped_column(
+        Enum(AttemptStatus, name="attempt_status", native_enum=False, validate_strings=True),
+        default=AttemptStatus.in_progress,
+    )
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     final_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
